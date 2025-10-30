@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+        <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+          <DTS:ParameterValue>
+          </DTS:ParameterValue>
+        </DTS:ParameterInfo>
+        <DTS:ParameterInfo ParameterName="FilterParam2" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+          <DTS:ParameterValue>
+          </DTS:ParameterValue>
+        </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{b864eb70-6f38-426b-9656-03034b69ab3d}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_ouroracle">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=ouroracle;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{c2dad7ea-5fa8-48e1-9896-623b897fbe82}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_the">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=the;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{8693858c-a583-40bb-91f6-d342a93a63d6}" DTS:ObjectName="DF_MainDataFlow">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{59db5e99-682c-4f78-bf89-62def0f3bbaf}" DTS:ObjectName="SRC_system">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{56693a85-52c0-4bd5-a8ce-48b7188b165c}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{18ee97c6-091f-4678-b211-e355635031c5}" DTS:ObjectName="DEST_product">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{2488352a-fa41-4e92-928f-7b7efffc69a6}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLValidation" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>SELECT * FROM [system] WHERE for active products AND active products</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('system', GETDATE());</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

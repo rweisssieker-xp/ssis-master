@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+      <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+        <DTS:ParameterValue>
+        </DTS:ParameterValue>
+      </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+      <DTS:ConnectionManager DTS:ObjectUID="{8aa600f5-4b0e-43ab-82ee-17e7932a45c4}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Source">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SourceDB;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+      <DTS:ConnectionManager DTS:ObjectUID="{ae1a9718-268f-4f0e-b35c-ddd06a3bdf0e}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Destination">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=DestDB;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLPreprocessing" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>SELECT * FROM [UnknownTable] WHERE the transaction_date is within the last 30 days</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('BatchJob', GETDATE());</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'BatchJob' AND EndTime IS NULL;</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

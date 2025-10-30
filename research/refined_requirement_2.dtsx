@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+        <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+          <DTS:ParameterValue>
+          </DTS:ParameterValue>
+        </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{c464faf6-a488-4c95-a361-3c6139767755}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Source">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SourceDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{5a862aef-8f5f-4e87-9c8d-a08d31ea34fb}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Destination">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=DestDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{f2d1a158-1626-444e-8846-5c776fe31399}" DTS:ObjectName="DF_MainDataFlow">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{c4d4cff8-2d95-41c5-9640-27e150a526b2}" DTS:ObjectName="SRC_orders">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{550968a5-5ff7-4c8d-8021-a0bdf3c412f6}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>id name amount columns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{e4072e50-6772-4995-9bc4-b2ae30679ee8}" DTS:ObjectName="DEST_ordershistory">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{a61de547-9aec-48ec-87f2-181367cc7bc2}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLPreprocessing" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>SELECT * FROM [orders] WHERE id name amount columns</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('orders', GETDATE());</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'orders' AND EndTime IS NULL;</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

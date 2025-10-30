@@ -1,0 +1,21 @@
+SSIS DTSX Package Analysis for: sample_package.dtsx
+==================================================
+Package Element: {www.microsoft.com/SqlServer/Dts}Executable
+Namespaces: {'default': 'www.microsoft.com/SqlServer/Dts'}
+
+Parameters:
+  - None (None)
+
+Connection Managers:
+  - SourceConnectionOLEDB (OLEDB)
+  - DestinationConnectionOLEDB (OLEDB)
+
+Tasks:
+  - SQL Task 1 (PackageTask.DtsSqlTask)
+    Description: Execute SQL Statement
+
+Data Flows:
+  - Data Flow Task
+    - Component: Source - Table1 (DTSAdapter.OLEDBSource)
+    - Component: Destination - Table2 (DTSAdapter.OLEDBDestination)
+

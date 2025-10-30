@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+      <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+        <DTS:ParameterValue>
+        </DTS:ParameterValue>
+      </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+      <DTS:ConnectionManager DTS:ObjectUID="{2f899871-bf0b-4037-83d2-6445620bfe7e}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_user">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=user;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+      <DTS:ConnectionManager DTS:ObjectUID="{c13c8073-f1d1-4a36-a395-187d032818ca}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_lowercase">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=lowercase;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+      <DTS:Pipeline DTS:ObjectUID="{c12ae918-0a06-40be-8fb1-e133873e7258}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{3d84bb4a-a1e9-43c8-a36f-b2ec35f62104}" DTS:ObjectName="SRC_user_1">
+        <DTS:OutputPathCollection>
+          <DTS:OutputPath DTS:ObjectUID="{9fe1e15a-3bd4-4197-b6e0-bd8b2a69454e}" DTS:ObjectName="Output">
+
+          </DTS:OutputPath>
+        </DTS:OutputPathCollection>
+      </DTS:ComponentMetaData>
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{79d59b6f-922a-4e64-a133-98cdde4b6192}" DTS:ObjectName="DEST_lowercase_1">
+        <DTS:InputPathCollection>
+          <DTS:InputPath DTS:ObjectUID="{ca004114-63e7-4e6e-b3b9-dbeaa1dcaf51}" DTS:ObjectName="Input">
+          </DTS:InputPath>
+        </DTS:InputPathCollection>
+      </DTS:ComponentMetaData>
+
+      </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLPreprocessing" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>SELECT * FROM [user] WHERE transformed email addresses converted to lowercase</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('user', GETDATE());</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'user' AND EndTime IS NULL;</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

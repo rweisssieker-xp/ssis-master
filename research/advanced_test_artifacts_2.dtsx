@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+      <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+        <DTS:ParameterValue>
+        </DTS:ParameterValue>
+      </DTS:ParameterInfo>
+      <DTS:ParameterInfo ParameterName="FilterParam2" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+        <DTS:ParameterValue>
+        </DTS:ParameterValue>
+      </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+      <DTS:ConnectionManager DTS:ObjectUID="{fef5eac8-28bd-4150-9667-d1c8b9cf963e}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_sales">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=sales;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+      <DTS:ConnectionManager DTS:ObjectUID="{bd0fa905-92ae-4a3f-96e7-cb37e7d4b62b}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_datawarehouse">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=datawarehouse;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+      <DTS:Pipeline DTS:ObjectUID="{4918982e-1c23-48b2-945a-9ce03a05c7a3}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{79383e4d-ddb3-41b7-a185-5c803aa7bd06}" DTS:ObjectName="SRC_sales_1">
+        <DTS:OutputPathCollection>
+          <DTS:OutputPath DTS:ObjectUID="{8031448c-4098-4653-866a-873c682f2b9c}" DTS:ObjectName="Output">
+            <DTS:OutputColumn>
+              <DTS:Name>complex</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>aggregations</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>transformations</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>with</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>product</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>customer</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+
+          </DTS:OutputPath>
+        </DTS:OutputPathCollection>
+      </DTS:ComponentMetaData>
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{c2690bed-c0d3-41f7-ba65-19179b66dd9b}" DTS:ObjectName="DEST_datawarehouse_1">
+        <DTS:InputPathCollection>
+          <DTS:InputPath DTS:ObjectUID="{a66443ae-24e6-461c-a2da-9cbd7d247174}" DTS:ObjectName="Input">
+          </DTS:InputPath>
+        </DTS:InputPathCollection>
+      </DTS:ComponentMetaData>
+
+      </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLPreprocessing" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>SELECT * FROM [sales] WHERE complex aggregations AND product</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('sales', GETDATE());</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'sales' AND EndTime IS NULL;</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

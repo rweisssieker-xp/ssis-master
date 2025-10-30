@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{cd054238-afe4-44af-ae5e-39a567c61148}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_SalesDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SalesDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{910ebeb5-dedd-4801-b914-9caf4b0669bf}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Staging_ReportingDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=ReportingDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{51d4c856-08c8-4609-9e80-7bd9fe65d293}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_ReportingDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=ReportingDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{7c64efd4-c65d-4476-8d7b-c21b91f2c1c7}" DTS:ObjectName="DF_SourceToStaging">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{0f80ac37-8df6-466d-a814-c835e5ea0730}" DTS:ObjectName="SRC_Orders">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{32af0928-3e16-4007-8904-6a423499f2c7}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{79dc4e28-271d-4f94-922d-9509be024014}" DTS:ObjectName="DEST_StgOrders">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{ebb9f8ed-1117-4a84-8e8e-0ff053f5284e}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+        <DTS:Pipeline DTS:ObjectUID="{2b35d8f9-66ed-423f-b983-a0c5c6275d72}" DTS:ObjectName="DF_StagingToDest">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{f52ac877-e678-44e8-a304-000841b4f9fc}" DTS:ObjectName="SRC_StgOrders">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{bbfeb5e5-9dfc-4d44-9af4-c290c2daaaca}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{838890a6-40e7-48db-949e-0d632137c8c1}" DTS:ObjectName="DEST_FactOrders">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{c5da9c61-48b7-4bcd-b46d-e9387766a81f}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_TruncateStaging" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>TRUNCATE TABLE [StgOrders];</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_UpdateLog" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>INSERT INTO ProcessLog (ProcessName, Status, Timestamp) VALUES ('ELT_Orders_to_FactOrders', 'Success', GETDATE());</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+      <DTS:ParameterInfo ParameterName="FilterParam1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+        <DTS:ParameterValue>
+        </DTS:ParameterValue>
+      </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+      <DTS:ConnectionManager DTS:ObjectUID="{36d218e2-9439-4ed8-94d9-275fbfe98c12}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Source">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SourceDB;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+      <DTS:ConnectionManager DTS:ObjectUID="{948520df-c7bb-4e08-a49b-897821a74d57}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Destination">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=DestDB;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+      <DTS:Pipeline DTS:ObjectUID="{4af298b2-7a9e-4830-9c5e-6558556bd96f}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{205ac0f3-01c7-4d33-b967-d7bfb0962924}" DTS:ObjectName="SRC_Orders">
+        <DTS:OutputPathCollection>
+          <DTS:OutputPath DTS:ObjectUID="{adb08ae5-f9ff-406b-8e2c-9d16e45ef7cb}" DTS:ObjectName="Output">
+            <DTS:OutputColumn>
+              <DTS:Name>where status is active</DTS:Name>
+              <DTS:DataType>8</DTS:DataType>
+              
+            </DTS:OutputColumn>
+
+          </DTS:OutputPath>
+        </DTS:OutputPathCollection>
+      </DTS:ComponentMetaData>
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{69f1e12a-ec03-462b-b452-26c2ff8eda70}" DTS:ObjectName="DEST_OrdersHistory">
+        <DTS:InputPathCollection>
+          <DTS:InputPath DTS:ObjectUID="{d5f76aa8-2f30-467a-bc95-707de6da1619}" DTS:ObjectName="Input">
+          </DTS:InputPath>
+        </DTS:InputPathCollection>
+      </DTS:ComponentMetaData>
+
+      </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_SQLPreprocessing" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>SELECT * FROM [Orders] WHERE ID, Name, Amount columns where status is active</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('Orders', GETDATE());</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'Orders' AND EndTime IS NULL;</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

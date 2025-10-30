@@ -1,0 +1,7 @@
+SSIS Requirement Anomaly Detection Report
+=============================================
+Has Anomalies: False
+Overall Confidence: 0.00
+Summary: No anomalies detected in the requirement
+
+No anomalies detected in the requirement.

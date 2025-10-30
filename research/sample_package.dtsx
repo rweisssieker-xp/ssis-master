@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+    <DTS:ParameterInfo ParameterName="Parameter1" DataType="String" DTS:Required="0" DTS:ReadOnly="0">
+      <DTS:ParameterValue>
+      </DTS:ParameterValue>
+    </DTS:ParameterInfo>
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{C8D3E2E6-2F4A-402B-9F26-3C1A8C080A31}" DTS:CreationName="OLEDB" DTS:ObjectName="SourceConnectionOLEDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>
+            </DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{73C59A2A-98CA-450C-B7DE-7ACDC828C224}" DTS:CreationName="OLEDB" DTS:ObjectName="DestinationConnectionOLEDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>
+            </DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{2C5D46D7-25CD-4A6A-B642-326D8220692D}" DTS:ObjectName="Data Flow Task">
+          <DTS:Path DTS:InputPathID="{A5D24B8E-1C9A-4C5C-8B9E-6C6D7E8F9A0B}" DTS:OutputPathID="{B6E35C9F-2D0B-5D6D-9C0F-7D7E8F9A0B1C}">
+            <DTS:PathPoint>
+            </DTS:PathPoint>
+            <DTS:PathPoint>
+            </DTS:PathPoint>
+          </DTS:Path>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{A5D24B8E-1C9A-4C5C-8B9E-6C6D7E8F9A0B}" DTS:ObjectName="Source - Table1">
+            <DTS:InputPathCollection>
+            </DTS:InputPathCollection>
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:InputPathID="{B6E35C9F-2D0B-5D6D-9C0F-7D7E8F9A0B1C}" DTS:ObjectUID="{B6E35C9F-2D0B-5D6D-9C0F-7D7E8F9A0B1C}" DTS:ObjectName="Output">
+                <DTS:OutputColumn>
+                  <DTS:Name>Column1</DTS:Name>
+                  <DTS:DataType>8</DTS:DataType>
+                  <DTS:Precision>255</DTS:Precision>
+                </DTS:OutputColumn>
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{B6E35C9F-2D0B-5D6D-9C0F-7D7E8F9A0B1C}" DTS:ObjectName="Destination - Table2">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{A5D24B8E-1C9A-4C5C-8B9E-6C6D7E8F9A0B}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+            <DTS:OutputPathCollection>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+        </DTS:Pipeline>
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="SQL Task 1" DTS:TaskType="PackageTask.DtsSqlTask" DTS:Description="Execute SQL Statement">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>
+              SELECT * FROM [SourceTable]
+            </DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

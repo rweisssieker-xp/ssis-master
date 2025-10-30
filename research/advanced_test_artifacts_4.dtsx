@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+      <DTS:ConnectionManager DTS:ObjectUID="{f655a216-dfa2-492e-9947-4629a6e36086}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_document">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=document;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+      <DTS:ConnectionManager DTS:ObjectUID="{0a68ec67-7d9c-45a6-8d14-c1260a971a39}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_archive">
+        <DTS:ConnectionManagerHost>
+          <DTS:ConnectionString>Data Source=localhost;Initial Catalog=archive;</DTS:ConnectionString>
+        </DTS:ConnectionManagerHost>
+      </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+      <DTS:Pipeline DTS:ObjectUID="{5533e8cc-36bd-4b90-85b3-697ab4a8f066}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{eb31d94c-51f5-4a35-b0a8-bf258ef2fec6}" DTS:ObjectName="SRC_document_1">
+        <DTS:OutputPathCollection>
+          <DTS:OutputPath DTS:ObjectUID="{72010ea6-ce17-439a-8d41-2088ff28ba52}" DTS:ObjectName="Output">
+            <DTS:OutputColumn>
+              <DTS:Name>of</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>documents</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>blobs</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>processing</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>requirements</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+            <DTS:OutputColumn>
+              <DTS:Name>complex</DTS:Name>
+              <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
+              
+            </DTS:OutputColumn>
+
+          </DTS:OutputPath>
+        </DTS:OutputPathCollection>
+      </DTS:ComponentMetaData>
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{0a083704-7585-4258-9df7-c330d9f75f56}" DTS:ObjectName="DEST_archive_1">
+        <DTS:InputPathCollection>
+          <DTS:InputPath DTS:ObjectUID="{5e5b5128-8d0f-48a4-b8c1-5cc03f1d5962}" DTS:ObjectName="Input">
+          </DTS:InputPath>
+        </DTS:InputPathCollection>
+      </DTS:ComponentMetaData>
+
+      </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchName, StartTime) VALUES ('document', GETDATE());</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+      <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_CompleteBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+        <DTS:SqlTaskData>
+          <DTS:SqlStatementSource>UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'document' AND EndTime IS NULL;</DTS:SqlStatementSource>
+        </DTS:SqlTaskData>
+      </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

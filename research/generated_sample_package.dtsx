@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+        <DTS:ParameterInfo ParameterName="BatchID" DataType="Int32" DTS:Required="1" DTS:ReadOnly="0">
+          <DTS:ParameterValue>
+          </DTS:ParameterValue>
+        </DTS:ParameterInfo>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{55d91ba7-dbba-4418-acdb-7d019b39d9a1}" DTS:CreationName="OLEDB" DTS:ObjectName="SourceConnection">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SourceDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{6f72444a-bbea-48e6-81de-9315ef95ed4e}" DTS:CreationName="OLEDB" DTS:ObjectName="DestinationConnection">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=DestDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{248a2665-67af-47bb-ac56-dacdf12b9ee1}" DTS:ObjectName="MainDataFlow">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{8b11f14b-d9b5-4b5d-a15a-cb834d23bb1a}" DTS:ObjectName="Source-Products">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{4495aef5-4b0e-4958-b5a9-e77bf3fb54f2}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>ProductID</DTS:Name>
+                <DTS:DataType>4</DTS:DataType>
+                
+              </DTS:OutputColumn>
+              <DTS:OutputColumn>
+                <DTS:Name>ProductName</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+              <DTS:OutputColumn>
+                <DTS:Name>Price</DTS:Name>
+                <DTS:DataType>5</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{39c1eccf-46c4-4b3e-a204-e61ae3403459}" DTS:ObjectName="Destination-Products">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{b40c0251-8185-4e62-a758-7ccf56ef5359}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="InitializeBatch" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>INSERT INTO BatchLog (BatchID, StartTime) VALUES (@[User::BatchID], GETDATE())</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>

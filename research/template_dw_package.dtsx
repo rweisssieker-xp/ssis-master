@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts">
+  <DTS:PackageParameter>
+
+  </DTS:PackageParameter>
+  <DTS:Executables>
+    <DTS:Executable>
+      <DTS:PrecedenceConstraints>
+      </DTS:PrecedenceConstraints>
+      <DTS:Configurations>
+      </DTS:Configurations>
+      <DTS:ConnectionManagers>
+        <DTS:ConnectionManager DTS:ObjectUID="{1d57fd84-494c-46ec-b299-fb68dda4448c}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_OLTPDB">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=OLTPDB;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+        <DTS:ConnectionManager DTS:ObjectUID="{cc87f056-f6c2-46cc-876f-ecfe6b20d1c5}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_DWDATABASE">
+          <DTS:ConnectionManagerHost>
+            <DTS:ConnectionString>Data Source=localhost;Initial Catalog=DWDATABASE;</DTS:ConnectionString>
+          </DTS:ConnectionManagerHost>
+        </DTS:ConnectionManager>
+
+      </DTS:ConnectionManagers>
+      <DTS:DataFlows>
+        <DTS:Pipeline DTS:ObjectUID="{842dfeac-4ae8-463a-8e4c-b2d255f40281}" DTS:ObjectName="DF_Load_DimCustomer">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{9cf05371-2368-4f47-a1d7-02cb09b524cd}" DTS:ObjectName="SRC_DimCustomer">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{6eeb691e-b5ef-4d48-bb87-5623c0aaa607}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{2e988d44-314a-444f-bc83-1d29f837d48c}" DTS:ObjectName="DEST_DimCustomer">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{a169e2ec-cbe9-4778-bf26-8a8f79aa8a9e}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+        <DTS:Pipeline DTS:ObjectUID="{323da754-ae73-4134-839f-26be0aca3ba8}" DTS:ObjectName="DF_Load_DimProduct">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{937f7b51-6f3d-4708-aba3-fb9f5fa3b689}" DTS:ObjectName="SRC_DimProduct">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{b211b660-df31-4c7d-8c23-20b477bf5e65}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{173fc300-69e1-4731-95a6-b3f3f0b95213}" DTS:ObjectName="DEST_DimProduct">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{c3d369be-5924-4794-8c42-57e8684efd58}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+        <DTS:Pipeline DTS:ObjectUID="{89645897-ff63-4714-9efb-77c573da3e1d}" DTS:ObjectName="DF_Load_DimTime">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{d1874202-0bc8-46e6-a85d-e90a5b90b228}" DTS:ObjectName="SRC_DimTime">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{4a4a36e3-e0c2-4be1-aae2-ce85aa1737a3}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{eeb68519-9f1d-424f-ac8a-51ba1d71b557}" DTS:ObjectName="DEST_DimTime">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{3e442ac2-9355-4a8e-be57-fb324c70e192}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+        <DTS:Pipeline DTS:ObjectUID="{4c3c1d1e-32c0-435e-bd1f-9ddce018e48b}" DTS:ObjectName="DF_Load_FactSales">
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{173f0108-fe6c-458f-a4f8-322be2b00ae4}" DTS:ObjectName="SRC_FactSales">
+            <DTS:OutputPathCollection>
+              <DTS:OutputPath DTS:ObjectUID="{cb4f41a9-062c-4149-a836-0807d7c68fed}" DTS:ObjectName="Output">
+              <DTS:OutputColumn>
+                <DTS:Name>AllColumns</DTS:Name>
+                <DTS:DataType>8</DTS:DataType>
+                
+              </DTS:OutputColumn>
+
+              </DTS:OutputPath>
+            </DTS:OutputPathCollection>
+          </DTS:ComponentMetaData>
+          <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{6120b899-1484-4646-9235-7ffcf590c741}" DTS:ObjectName="DEST_FactSales">
+            <DTS:InputPathCollection>
+              <DTS:InputPath DTS:ObjectUID="{edc5c33f-a1dd-4d2d-a8b3-7567b87486e9}" DTS:ObjectName="Input">
+              </DTS:InputPath>
+            </DTS:InputPathCollection>
+          </DTS:ComponentMetaData>
+
+        </DTS:Pipeline>
+
+      </DTS:DataFlows>
+      <DTS:Tasks>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_Truncate_DimCustomer" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>TRUNCATE TABLE [DimCustomer];</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_Truncate_DimProduct" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>TRUNCATE TABLE [DimProduct];</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_Truncate_DimTime" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>TRUNCATE TABLE [DimTime];</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+        <DTS:Task DTS:CreationName="Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" DTS:ObjectName="T_LogDWLoad" DTS:TaskType="PackageTask.DtsSqlTask">
+          <DTS:SqlTaskData>
+            <DTS:SqlStatementSource>INSERT INTO DWLoadLog (ProcessName, LoadDate, Status) VALUES ('FactSales_Load', GETDATE(), 'Success');</DTS:SqlStatementSource>
+          </DTS:SqlTaskData>
+        </DTS:Task>
+
+      </DTS:Tasks>
+      <DTS:LogProviders>
+      </DTS:LogProviders>
+      <DTS:Extensions>
+      </DTS:Extensions>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PackageConfigurations>
+  </DTS:PackageConfigurations>
+</DTS:Executable>
