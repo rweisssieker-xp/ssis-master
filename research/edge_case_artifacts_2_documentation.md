@@ -1,50 +1,24 @@
-# SSIS Package Documentation: Unknown Package
+# SSIS Package Documentation
+Generated on: 2025-10-30 18:46:38
 
-**Generated on:** 2025-10-29 20:50:20
+## Business Requirement
+**Original Requirement:** Extract Customer from ProductionDB.Customer to ArchiveDB.Customer_Archive converting prices without making any modifications
 
-## Package Overview
+**Purpose:** Data archival and backup
 
-- **Name:** Unknown Package
-- **Description:** Documentation for SSIS package: Unknown Package
-- **Version:** 1.0
-- **Created:** Unknown
-- **Author:** Unknown
+**Stakeholders:** Business Analyst, Data Engineer, Database Administrator
 
-## Connection Managers
+**Source Systems:** ProductionDB.Customer
+**Target Systems:** ArchiveDB.Customer_Archive
 
-### CONN_productiondatabase
-- **Type:** OLEDB
-- **Description:** No description
+**Identified Entities:**
+- Tables: ProductionDB.Customer, ArchiveDB.Customer_Archive
 
-### CONN_archivedatabase
-- **Type:** OLEDB
-- **Description:** No description
+## Implementation Notes
+This SSIS package was auto-generated from natural language requirements.
+Review all connection strings and parameters before deployment.
 
-## Tasks
-
-### T_InitializeBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** INSERT INTO BatchLog (BatchName, StartTime) VALUES ('productiondatabase', GETDATE());
-- **Description:** No description
-
-### T_CompleteBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'productiondatabase' A...
-- **Description:** No description
-
-## Data Flows
-
-### DF_MainDataFlow
-- **UID:** {4817ee3f-9312-49d9-a1ff-4efc7cd7487b}
-- **Components:** 2
-  - **Component:** SRC_productiondatabase_1
-    - **Type:** DTSAdapter.OLEDBSource
-    - **Outputs:**
-      - Output
-  - **Component:** DEST_archivedatabase_1
-    - **Type:** DTSAdapter.OLEDBDestination
-    - **Inputs:**
-      - Input
-
+## Maintenance
+- Regular monitoring of package execution is recommended
+- Update connection strings if database locations change
+- Review performance if data volumes increase significantly

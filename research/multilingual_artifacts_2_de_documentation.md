@@ -1,36 +1,21 @@
-# SSIS Package Documentation: Unknown Package
+# SSIS Package Documentation
+Generated on: 2025-10-30 18:46:39
 
-**Generated on:** 2025-10-29 20:50:21
+## Business Requirement
+**Original Requirement:** Kunden aus ProductionDB.Customer nach ArchiveDB.Customer_Archive extrahieren
 
-## Package Overview
+**Purpose:** Data archival and backup
 
-- **Name:** Unknown Package
-- **Description:** Documentation for SSIS package: Unknown Package
-- **Version:** 1.0
-- **Created:** Unknown
-- **Author:** Unknown
+**Stakeholders:** Business Analyst, Data Engineer, Database Administrator
 
-## Connection Managers
 
-### CONN_Source
-- **Type:** OLEDB
-- **Description:** No description
+**Identified Entities:**
 
-### CONN_Destination
-- **Type:** OLEDB
-- **Description:** No description
+## Implementation Notes
+This SSIS package was auto-generated from natural language requirements.
+Review all connection strings and parameters before deployment.
 
-## Tasks
-
-### T_InitializeBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** INSERT INTO BatchLog (BatchName, StartTime) VALUES ('BatchJob', GETDATE());
-- **Description:** No description
-
-### T_CompleteBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'BatchJob' AND EndTime...
-- **Description:** No description
-
+## Maintenance
+- Regular monitoring of package execution is recommended
+- Update connection strings if database locations change
+- Review performance if data volumes increase significantly

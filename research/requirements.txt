@@ -1,0 +1,4 @@
+# Requirements for KI Tool for SSIS Package Generation with GUI
+PyQt5>=5.15.0
+pyodbc
+spacy>=3.0.0

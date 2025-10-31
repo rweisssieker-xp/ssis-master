@@ -17,10 +17,10 @@ from anomaly_detection import AnomalyDetectionSystem
 from visual_flow_generation import VisualFlowGenerator
 from performance_prediction import PerformancePredictionSystem
 from continuous_learning import ContinuousLearningSystem
-from multi_language_support import MultiLanguageSupport
+from multi_language_support import MultiLanguageRequirementProcessor
 from intelligent_data_type_detection import IntelligentDataTypeDetector
 from predictive_optimization import PredictiveOptimizationSystem
-from auto_documentation import AutoDocumentationGenerator
+from auto_documentation import DocumentationGenerator
 from impact_analysis import ImpactAnalysisSystem
 from ssis_templates import TemplateManager
 from ssis_documentation_generator import SSISDocumentationGenerator
@@ -42,10 +42,10 @@ class KIToolMain:
         self.visual_flow_gen = VisualFlowGenerator()
         self.performance_predictor = PerformancePredictionSystem()
         self.learning_system = ContinuousLearningSystem()
-        self.multi_language = MultiLanguageSupport()
+        self.multi_language = MultiLanguageRequirementProcessor()
         self.data_type_detector = IntelligentDataTypeDetector()
         self.pred_optimization = PredictiveOptimizationSystem()
-        self.auto_doc_gen = AutoDocumentationGenerator()
+        self.auto_doc_gen = DocumentationGenerator()
         self.impact_analyzer = ImpactAnalysisSystem()
         self.template_manager = TemplateManager()
         self.ssis_doc_gen = SSISDocumentationGenerator()
@@ -227,7 +227,9 @@ class KIToolMain:
             try:
                 # For this demo, just translate to English using a simple mapping
                 # In a real implementation, this would use actual translation and NLP
-                translated = self.multi_language.translate_requirement(req, lang, "en")
+                from multi_language_support import Language
+                target_lang = Language.EN if lang == "en" else Language.DE if lang == "de" else Language.ES if lang == "es" else Language.FR if lang == "fr" else Language.IT
+                translated = self.multi_language.translate_requirement(req, target_lang)
                 print(f"Translated: {translated}")
                 
                 # Parse the requirement
@@ -258,17 +260,21 @@ class KIToolMain:
             print(f"\n--- Column: {col_name} ---")
             print(f"Sample values: {sample_values[:3]}")  # Show first 3 samples
             
-            # Detect data type
-            detected_type = self.data_type_detector.detect_data_type(col_name, sample_values)
-            confidence = self.data_type_detector.get_confidence_score(col_name, sample_values)
+            # Detect data types
+            # The method expects table_name, list of column names, and sample data as a dict
+            sample_data = {col_name: sample_values}
+            detection_result = self.data_type_detector.detect_data_types('temp_table', [col_name], sample_data)
             
-            print(f"Detected type: {detected_type}")
-            print(f"Confidence: {confidence:.2f}")
-            
-            # Get recommendations
-            recommendations = self.data_type_detector.get_type_recommendation(col_name, sample_values)
-            if recommendations:
-                print(f"Recommendation: {recommendations}")
+            if detection_result.columns:
+                detected_type = detection_result.columns[0].suggested_data_type.value[0]
+                confidence = detection_result.columns[0].confidence
+                description = detection_result.columns[0].description
+                
+                print(f"Detected type: {detected_type}")
+                print(f"Description: {description}")
+                print(f"Confidence: {confidence:.2f}")
+            else:
+                print("Could not detect data type")
         
         print("\n" + "="*60 + "\n")
     
@@ -288,7 +294,7 @@ class KIToolMain:
             print(f"Input: {req}")
             
             # Generate optimization suggestions
-            suggestions = self.pred_optimization.generate_optimization_suggestions(req)
+            suggestions = self.pred_optimization.analyze_requirement(req)
             
             print("Predicted optimizations:")
             for j, suggestion in enumerate(suggestions):
@@ -309,18 +315,19 @@ class KIToolMain:
         print(f"Components: {len(sample_package.connection_managers)} connections, {len(sample_package.tasks)} tasks, {len(sample_package.data_flows)} data flows")
         
         # Generate documentation
-        documentation = self.auto_doc_gen.generate_documentation(sample_package, 
-                                                              "Extract Customer from ProdDB.Customer to ArchiveDB.Customer_Archive")
+        requirement_text = "Extract Customer from ProdDB.Customer to ArchiveDB.Customer_Archive"
+        documentation = self.auto_doc_gen.generate_documentation(
+            requirement_text,
+            sample_package.generate_xml()
+        )
         
         print(f"\nGenerated documentation:")
-        print(f"Title: {documentation.title}")
-        print(f"Overview: {documentation.overview}")
-        print(f"Components documented: {len(documentation.components)}")
-        print(f"Data flows documented: {len(documentation.data_flows)}")
-        print(f"Connection managers documented: {len(documentation.connection_managers)}")
+        print(f"Documentation: {documentation[:200]}...")  # Show first 200 characters
         
         # Save documentation
-        self.auto_doc_gen.save_documentation(documentation, "sample_package_documentation.md")
+        with open("sample_package_documentation.md", "w", encoding='utf-8') as f:
+            f.write(documentation)
+        print(f"\nDocumentation saved to 'sample_package_documentation.md'")
         print(f"\nDocumentation saved to 'sample_package_documentation.md'")
         
         print("\n" + "="*60 + "\n")
@@ -341,16 +348,17 @@ class KIToolMain:
             print(f"Input: {req}")
             
             # Perform impact analysis
-            analysis = self.impact_analyzer.analyze_impact(req)
+            req_risks, impact_result = self.impact_analyzer.analyze_requirement(req)
             
-            print(f"Impact level: {analysis.impact_level}")
-            print(f"Risk level: {analysis.risk_level}")
-            print(f"Estimated complexity: {analysis.complexity_score:.2f}")
-            print(f"Resources needed: {analysis.resources_needed}")
-            print(f"Potential issues: {len(analysis.potential_issues)}")
+            print(f"Potential impacts: {len(impact_result.potential_impacts)}")
+            print(f"Performance considerations: {len(impact_result.performance_considerations)}")
+            print(f"Resource requirements: {len(impact_result.resource_requirements)}")
+            print(f"Timeline implications: {len(impact_result.timeline_implications)}")
+            print(f"Data volume estimates: {len(impact_result.data_volume_estimates)}")
             
-            for issue in analysis.potential_issues:
-                print(f"  - {issue}")
+            print("Potential impacts:")
+            for impact in impact_result.potential_impacts:
+                print(f"  - {impact}")
         
         print("\n" + "="*60 + "\n")
     

@@ -1,64 +1,24 @@
-# SSIS Package Documentation: Unknown Package
+# SSIS Package Documentation
+Generated on: 2025-10-30 18:46:38
 
-**Generated on:** 2025-10-29 20:50:20
+## Business Requirement
+**Original Requirement:** First extract all active users from User table, then update the User_Profile table in ReportingDB with transformed email addresses converted to lowercase
 
-## Package Overview
+**Purpose:** Reporting and analytics data transfer
 
-- **Name:** Unknown Package
-- **Description:** Documentation for SSIS package: Unknown Package
-- **Version:** 1.0
-- **Created:** Unknown
-- **Author:** Unknown
+**Stakeholders:** Business Analyst, Data Engineer, Database Administrator
 
-## Connection Managers
+**Source Systems:** User
+**Target Systems:** lowercase
 
-### CONN_user
-- **Type:** OLEDB
-- **Description:** No description
+**Identified Entities:**
+- Tables: User, lowercase
 
-### CONN_lowercase
-- **Type:** OLEDB
-- **Description:** No description
+## Implementation Notes
+This SSIS package was auto-generated from natural language requirements.
+Review all connection strings and parameters before deployment.
 
-## Parameters
-
-### FilterParam1
-- **Data Type:** String
-- **Required:** 0
-- **Read Only:** 0
-- **Description:** No description
-
-## Tasks
-
-### T_SQLPreprocessing
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** SELECT * FROM [user] WHERE transformed email addresses converted to lowercase
-- **Description:** No description
-
-### T_InitializeBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** INSERT INTO BatchLog (BatchName, StartTime) VALUES ('user', GETDATE());
-- **Description:** No description
-
-### T_CompleteBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'user' AND EndTime IS ...
-- **Description:** No description
-
-## Data Flows
-
-### DF_MainDataFlow
-- **UID:** {c12ae918-0a06-40be-8fb1-e133873e7258}
-- **Components:** 2
-  - **Component:** SRC_user_1
-    - **Type:** DTSAdapter.OLEDBSource
-    - **Outputs:**
-      - Output
-  - **Component:** DEST_lowercase_1
-    - **Type:** DTSAdapter.OLEDBDestination
-    - **Inputs:**
-      - Input
-
+## Maintenance
+- Regular monitoring of package execution is recommended
+- Update connection strings if database locations change
+- Review performance if data volumes increase significantly

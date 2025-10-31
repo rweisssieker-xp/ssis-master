@@ -18,12 +18,12 @@
       <DTS:Configurations>
       </DTS:Configurations>
       <DTS:ConnectionManagers>
-      <DTS:ConnectionManager DTS:ObjectUID="{fef5eac8-28bd-4150-9667-d1c8b9cf963e}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_sales">
+      <DTS:ConnectionManager DTS:ObjectUID="{2bf19cb7-79e7-4bd1-9021-5de86d87d0d7}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_sales">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=sales;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
       </DTS:ConnectionManager>
-      <DTS:ConnectionManager DTS:ObjectUID="{bd0fa905-92ae-4a3f-96e7-cb37e7d4b62b}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_datawarehouse">
+      <DTS:ConnectionManager DTS:ObjectUID="{2d55e020-f25b-4379-a03d-d66646a48971}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_datawarehouse">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=datawarehouse;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
@@ -31,10 +31,10 @@
 
       </DTS:ConnectionManagers>
       <DTS:DataFlows>
-      <DTS:Pipeline DTS:ObjectUID="{4918982e-1c23-48b2-945a-9ce03a05c7a3}" DTS:ObjectName="DF_MainDataFlow">
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{79383e4d-ddb3-41b7-a185-5c803aa7bd06}" DTS:ObjectName="SRC_sales_1">
+      <DTS:Pipeline DTS:ObjectUID="{8d70a2db-6b71-4e14-aaef-f3a66d1c9954}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{d98e67eb-04b4-4697-8c78-6de291f93e19}" DTS:ObjectName="SRC_sales_1">
         <DTS:OutputPathCollection>
-          <DTS:OutputPath DTS:ObjectUID="{8031448c-4098-4653-866a-873c682f2b9c}" DTS:ObjectName="Output">
+          <DTS:OutputPath DTS:ObjectUID="{11d4beb0-4098-4586-bced-4e0c2aef90b5}" DTS:ObjectName="Output">
             <DTS:OutputColumn>
               <DTS:Name>complex</DTS:Name>
               <DTS:DataType>('DT_STR', 'AnsiString')</DTS:DataType>
@@ -69,9 +69,9 @@
           </DTS:OutputPath>
         </DTS:OutputPathCollection>
       </DTS:ComponentMetaData>
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{c2690bed-c0d3-41f7-ba65-19179b66dd9b}" DTS:ObjectName="DEST_datawarehouse_1">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{856b4c44-8cc7-474d-b40e-9ea2dd7f0fea}" DTS:ObjectName="DEST_datawarehouse_1">
         <DTS:InputPathCollection>
-          <DTS:InputPath DTS:ObjectUID="{a66443ae-24e6-461c-a2da-9cbd7d247174}" DTS:ObjectName="Input">
+          <DTS:InputPath DTS:ObjectUID="{fc3454ca-1a36-4568-b251-e192c566f0be}" DTS:ObjectName="Input">
           </DTS:InputPath>
         </DTS:InputPathCollection>
       </DTS:ComponentMetaData>

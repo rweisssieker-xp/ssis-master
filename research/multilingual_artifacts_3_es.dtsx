@@ -10,12 +10,12 @@
       <DTS:Configurations>
       </DTS:Configurations>
       <DTS:ConnectionManagers>
-      <DTS:ConnectionManager DTS:ObjectUID="{bfe88110-0fdd-4e01-b7d4-db40377150e6}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Source">
+      <DTS:ConnectionManager DTS:ObjectUID="{e869bc66-48df-4b4d-a3b7-48df8c26cd1d}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_Source">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=SourceDB;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
       </DTS:ConnectionManager>
-      <DTS:ConnectionManager DTS:ObjectUID="{e0ce4739-04d5-43f2-a8c2-4a320749359d}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_archivedatabase">
+      <DTS:ConnectionManager DTS:ObjectUID="{5c062e50-9ad6-401d-bb66-d660bdbc6e6b}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_archivedatabase">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=archivedatabase;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>

@@ -1,54 +1,38 @@
-# SSIS Package Documentation: Unknown Package
+# SSIS Package Documentation
+Generated on: 2025-10-30 18:51:21
 
-**Generated on:** 2025-10-29 20:50:21
+## Business Requirement
+**Original Requirement:** Extract Customer from ProdDB.Customer to ArchiveDB.Customer_Archive
 
-## Package Overview
+**Purpose:** Data archival and backup
 
-- **Name:** Unknown Package
-- **Description:** Documentation for SSIS package: Unknown Package
-- **Version:** 1.0
-- **Created:** Unknown
-- **Author:** Unknown
+**Stakeholders:** Business Analyst, Data Engineer, Database Administrator
 
-## Connection Managers
+**Source Systems:** ProdDB.Customer
+**Target Systems:** ArchiveDB.Customer_Archive
 
-### SourceConnectionOLEDB
-- **Type:** OLEDB
-- **Description:** No description
+**Identified Entities:**
+- Tables: ProdDB.Customer, ArchiveDB.Customer_Archive
 
-### DestinationConnectionOLEDB
-- **Type:** OLEDB
-- **Description:** No description
+## Technical Specification
+**Package Name:** Generated_SSIS_Package
 
-## Parameters
+### Connection Managers
+- **CONN_ProdDB**: OLEDB ({26feacfb-ef6b-454c-a901-701ecc5c384c})
+- **CONN_ArchiveDB**: OLEDB ({4bb441ec-b4fe-4125-96eb-d55d4c63a2cb})
 
-### Parameter1
-- **Data Type:** String
-- **Required:** 0
-- **Read Only:** 0
-- **Description:** No description
+### Data Flow Tasks
+- **DF_MainDataFlow**: {678fa5af-475f-494e-bb5d-562d37dbec67}
 
-## Tasks
+### Control Flow Tasks
+- **T_InitializeBatch**: PackageTask.DtsSqlTask (Unknown)
+- **T_CompleteBatch**: PackageTask.DtsSqlTask (Unknown)
 
-### SQL Task 1
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** 
-              SELECT * FROM [SourceTable]
-            
-- **Description:** Execute SQL Statement
+## Implementation Notes
+This SSIS package was auto-generated from natural language requirements.
+Review all connection strings and parameters before deployment.
 
-## Data Flows
-
-### Data Flow Task
-- **UID:** {2C5D46D7-25CD-4A6A-B642-326D8220692D}
-- **Components:** 2
-  - **Component:** Source - Table1
-    - **Type:** DTSAdapter.OLEDBSource
-    - **Outputs:**
-      - Output
-  - **Component:** Destination - Table2
-    - **Type:** DTSAdapter.OLEDBDestination
-    - **Inputs:**
-      - Input
-
+## Maintenance
+- Regular monitoring of package execution is recommended
+- Update connection strings if database locations change
+- Review performance if data volumes increase significantly

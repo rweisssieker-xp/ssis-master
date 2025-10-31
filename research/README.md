@@ -21,29 +21,51 @@ The KI (Künstliche Intelligenz) Tool for SSIS Package Generation is an innovati
 
 ## Usage
 
-### Generate Package from Natural Language Requirement
+### GUI Interface (Recommended)
+
+```bash
+# Install dependencies first
+pip install -r requirements.txt
+
+# Run the GUI application
+python gui_interface.py
+```
+
+### CLI Interface
+
+#### Generate Package from Natural Language Requirement
 
 ```bash
 python cli_interface.py generate "Extract Customer from ProductionDB.Customer to ArchiveDB.Customer_Archive" -o output_package.dtsx --validate
 ```
 
-### Generate Package from Template
+#### Generate Package from Template
 
 ```bash
 python cli_interface.py template elt -p "{\"source_db\": \"SalesDB\", \"dest_db\": \"ReportingDB\", \"source_table\": \"Orders\", \"dest_table\": \"FactOrders\"}" -o elt_package.dtsx --validate
 ```
 
-### Validate Existing Package
+#### Validate Existing Package
 
 ```bash
 python cli_interface.py validate my_package.dtsx -r validation_report.txt
 ```
 
-### List Available Templates
+#### List Available Templates
 
 ```bash
 python cli_interface.py list-templates
 ```
+
+### GUI Features
+
+The GUI application provides a user-friendly interface with the following features:
+
+- **Package Generation**: Create SSIS packages from natural language requirements
+- **Template Generation**: Generate packages from pre-built templates
+- **Package Validation**: Validate existing SSIS packages
+- **Documentation Generation**: Create comprehensive documentation for SSIS packages
+- **Settings Management**: Configure output directories and other preferences
 
 ## Supported Natural Language Patterns
 

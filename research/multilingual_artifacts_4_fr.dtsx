@@ -10,12 +10,12 @@
       <DTS:Configurations>
       </DTS:Configurations>
       <DTS:ConnectionManagers>
-      <DTS:ConnectionManager DTS:ObjectUID="{0fce7297-a8e7-48ce-9830-6b952126da2a}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_productiondatabase">
+      <DTS:ConnectionManager DTS:ObjectUID="{b72e6376-eb41-403f-b26a-bed630f109ac}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_productiondatabase">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=productiondatabase;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
       </DTS:ConnectionManager>
-      <DTS:ConnectionManager DTS:ObjectUID="{ef880d88-8a4f-453b-b370-629dfcd1dea0}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_archivedatabase">
+      <DTS:ConnectionManager DTS:ObjectUID="{f5fd049b-a29f-41f8-9fed-74c2c0c6dbac}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_archivedatabase">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=archivedatabase;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
@@ -23,17 +23,17 @@
 
       </DTS:ConnectionManagers>
       <DTS:DataFlows>
-      <DTS:Pipeline DTS:ObjectUID="{cd899783-53dd-4796-9596-d963145c4680}" DTS:ObjectName="DF_MainDataFlow">
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{72bbba5a-43be-4489-8f4d-3501cde93271}" DTS:ObjectName="SRC_productiondatabase_1">
+      <DTS:Pipeline DTS:ObjectUID="{dae73df7-d8a3-4210-a074-622a13e735b1}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{325b5b5e-9285-44c2-b80a-edc40b217d22}" DTS:ObjectName="SRC_productiondatabase_1">
         <DTS:OutputPathCollection>
-          <DTS:OutputPath DTS:ObjectUID="{8994870a-07f2-45a7-bc61-2470f734831a}" DTS:ObjectName="Output">
+          <DTS:OutputPath DTS:ObjectUID="{68ba76bf-6c58-4bad-9831-e3e0443dad45}" DTS:ObjectName="Output">
 
           </DTS:OutputPath>
         </DTS:OutputPathCollection>
       </DTS:ComponentMetaData>
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{2ca9c8b6-4e64-417a-b765-3d7817d3d06c}" DTS:ObjectName="DEST_archivedatabase_1">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{c9a1ee43-3897-4377-884d-02ba29fbbe9d}" DTS:ObjectName="DEST_archivedatabase_1">
         <DTS:InputPathCollection>
-          <DTS:InputPath DTS:ObjectUID="{0311059c-160f-4900-abc2-a8e451dbd8ca}" DTS:ObjectName="Input">
+          <DTS:InputPath DTS:ObjectUID="{f4af091b-8c68-4f94-b87c-22f93b8b7b5e}" DTS:ObjectName="Input">
           </DTS:InputPath>
         </DTS:InputPathCollection>
       </DTS:ComponentMetaData>

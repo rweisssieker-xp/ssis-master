@@ -14,12 +14,12 @@
       <DTS:Configurations>
       </DTS:Configurations>
       <DTS:ConnectionManagers>
-      <DTS:ConnectionManager DTS:ObjectUID="{2f899871-bf0b-4037-83d2-6445620bfe7e}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_user">
+      <DTS:ConnectionManager DTS:ObjectUID="{80601cb7-566b-4418-aaab-7e180f1b9cf0}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_user">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=user;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
       </DTS:ConnectionManager>
-      <DTS:ConnectionManager DTS:ObjectUID="{c13c8073-f1d1-4a36-a395-187d032818ca}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_lowercase">
+      <DTS:ConnectionManager DTS:ObjectUID="{3613cbe3-0d1b-4db9-9204-c27e3ac6db12}" DTS:CreationName="OLEDB" DTS:ObjectName="CONN_lowercase">
         <DTS:ConnectionManagerHost>
           <DTS:ConnectionString>Data Source=localhost;Initial Catalog=lowercase;</DTS:ConnectionString>
         </DTS:ConnectionManagerHost>
@@ -27,17 +27,17 @@
 
       </DTS:ConnectionManagers>
       <DTS:DataFlows>
-      <DTS:Pipeline DTS:ObjectUID="{c12ae918-0a06-40be-8fb1-e133873e7258}" DTS:ObjectName="DF_MainDataFlow">
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{3d84bb4a-a1e9-43c8-a36f-b2ec35f62104}" DTS:ObjectName="SRC_user_1">
+      <DTS:Pipeline DTS:ObjectUID="{84d3cf01-944b-4e78-9f8f-98f399db886e}" DTS:ObjectName="DF_MainDataFlow">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBSource" DTS:ObjectUID="{db1cc047-d1ac-4c3b-92c4-7a51ab67b1d4}" DTS:ObjectName="SRC_user_1">
         <DTS:OutputPathCollection>
-          <DTS:OutputPath DTS:ObjectUID="{9fe1e15a-3bd4-4197-b6e0-bd8b2a69454e}" DTS:ObjectName="Output">
+          <DTS:OutputPath DTS:ObjectUID="{28be82e5-8ae6-40a2-a721-740ecad22fc7}" DTS:ObjectName="Output">
 
           </DTS:OutputPath>
         </DTS:OutputPathCollection>
       </DTS:ComponentMetaData>
-      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{79d59b6f-922a-4e64-a133-98cdde4b6192}" DTS:ObjectName="DEST_lowercase_1">
+      <DTS:ComponentMetaData DTS:ComponentClassID="DTSAdapter.OLEDBDestination" DTS:ObjectUID="{8fb21ecc-37c7-4f0a-af27-d5b5d4017f9b}" DTS:ObjectName="DEST_lowercase_1">
         <DTS:InputPathCollection>
-          <DTS:InputPath DTS:ObjectUID="{ca004114-63e7-4e6e-b3b9-dbeaa1dcaf51}" DTS:ObjectName="Input">
+          <DTS:InputPath DTS:ObjectUID="{6f2f2761-9ca4-445b-9d4b-e329880ef4b7}" DTS:ObjectName="Input">
           </DTS:InputPath>
         </DTS:InputPathCollection>
       </DTS:ComponentMetaData>

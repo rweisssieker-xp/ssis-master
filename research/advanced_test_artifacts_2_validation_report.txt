@@ -1,0 +1,18 @@
+SSIS Package Validation Report for: C:/tmp/ssis-master/research/advanced_test_artifacts_2.dtsx
+==================================================
+Overall Status: FAIL
+
+Errors (2):
+  1. Root element must be DTS:Executable
+  2. Missing or incorrect DTS namespace declaration
+
+Warnings (0):
+  None
+
+Suggestions (2):
+  1. Consider adding logging configuration to track package execution
+  2. Consider adding event handlers for error handling and logging
+
+Summary:
+  Total Issues: 2 errors, 0 warnings
+  Recommendations: 2 suggestions for improvement

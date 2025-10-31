@@ -1,64 +1,28 @@
-# SSIS Package Documentation: Unknown Package
+# SSIS Package Documentation
+Generated on: 2025-10-30 18:46:38
 
-**Generated on:** 2025-10-29 20:50:20
+## Business Requirement
+**Original Requirement:** Extract 500,000 customer records from Customer table in ProductionDB to Customer_Staging table in StagingDB with ID, Name, Email, RegistrationDate columns where status is active and registration date is after 2020-01-01
 
-## Package Overview
+**Purpose:** Data movement and processing
 
-- **Name:** Unknown Package
-- **Description:** Documentation for SSIS package: Unknown Package
-- **Version:** 1.0
-- **Created:** Unknown
-- **Author:** Unknown
+**Stakeholders:** Business Analyst, Data Engineer, Database Administrator
 
-## Connection Managers
+**Source Systems:** Customer
+**Target Systems:** Customer_Staging
 
-### CONN_customer
-- **Type:** OLEDB
-- **Description:** No description
+**Business Rules:**
+- Filter condition: status is active
 
-### CONN_customer_staging
-- **Type:** OLEDB
-- **Description:** No description
+**Identified Entities:**
+- Tables: Customer, Customer_Staging
+- Columns: where, status, is, active
 
-## Parameters
+## Implementation Notes
+This SSIS package was auto-generated from natural language requirements.
+Review all connection strings and parameters before deployment.
 
-### FilterParam1
-- **Data Type:** String
-- **Required:** 0
-- **Read Only:** 0
-- **Description:** No description
-
-## Tasks
-
-### T_SQLPreprocessing
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** SELECT * FROM [customer] WHERE id name email registrationdate columns where status is active
-- **Description:** No description
-
-### T_InitializeBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** INSERT INTO BatchLog (BatchName, StartTime) VALUES ('customer', GETDATE());
-- **Description:** No description
-
-### T_CompleteBatch
-- **Type:** PackageTask.DtsSqlTask
-- **Creation Name:** Microsoft.DataTransformationServices.Wrap.SqlServer.DtsSqlTask, Microsoft.SqlServer.DtsSqlTask, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91
-- **SQL Statement:** UPDATE BatchLog SET EndTime = GETDATE(), Status = 'Success' WHERE BatchName = 'customer' AND EndTime...
-- **Description:** No description
-
-## Data Flows
-
-### DF_MainDataFlow
-- **UID:** {b863c4a7-c4ee-4eb5-a3c3-492e59d752cd}
-- **Components:** 2
-  - **Component:** SRC_customer_1
-    - **Type:** DTSAdapter.OLEDBSource
-    - **Outputs:**
-      - Output
-  - **Component:** DEST_customer_staging_1
-    - **Type:** DTSAdapter.OLEDBDestination
-    - **Inputs:**
-      - Input
-
+## Maintenance
+- Regular monitoring of package execution is recommended
+- Update connection strings if database locations change
+- Review performance if data volumes increase significantly
